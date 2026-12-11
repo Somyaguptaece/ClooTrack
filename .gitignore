@@ -1,0 +1,29 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments & cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Node & Vite build output
+node_modules/
+frontend/dist/
+.vite/
+
+# Local databases, logs & evaluation outputs
+*.sqlite3
+*.db
+*.log
+my_labels.csv
+
+# OS junk
+.DS_Store
+Thumbs.db
+._*
