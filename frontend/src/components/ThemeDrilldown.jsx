@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { API_BASE } from "../api.js";
 
 export default function ThemeDrilldown({ themeId, filters, onBack }) {
   const [data, setData] = useState(null);
@@ -21,7 +22,7 @@ export default function ThemeDrilldown({ themeId, filters, onBack }) {
     if (sentimentFilter) params.set("sentiment", sentimentFilter);
 
     const qs = params.toString();
-    fetch(`/api/themes/${encodeURIComponent(themeId)}/reviews${qs ? `?${qs}` : ""}`)
+    fetch(`${API_BASE}/api/themes/${encodeURIComponent(themeId)}/reviews${qs ? `?${qs}` : ""}`)
       .then((res) => {
         if (!res.ok) throw new Error(`Failed to load theme reviews (${res.status})`);
         return res.json();

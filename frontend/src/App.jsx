@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { API_BASE } from "./api.js";
 import {
   MonthlyTrendsChart,
   SentimentDonutChart,
@@ -40,7 +41,7 @@ export default function App() {
 
   const fetchStatus = useCallback(async () => {
     try {
-      const res = await fetch("/api/processing-status");
+      const res = await fetch(`${API_BASE}/api/processing-status`);
       if (!res.ok) throw new Error(`Status check failed (${res.status})`);
       const json = await res.json();
       setStatusInfo(json);
@@ -58,8 +59,8 @@ export default function App() {
       const qs = buildFilterQuery(activeFilters);
       try {
         const [themesRes, trendsRes] = await Promise.all([
-          fetch(`/api/themes${qs}`),
-          fetch(`/api/trends${qs}`),
+          fetch(`${API_BASE}/api/themes${qs}`),
+          fetch(`${API_BASE}/api/trends${qs}`),
         ]);
         if (!themesRes.ok) throw new Error(`Failed to load themes (${themesRes.status})`);
         if (!trendsRes.ok) throw new Error(`Failed to load trends (${trendsRes.status})`);
@@ -79,7 +80,7 @@ export default function App() {
 
   // Initial load: health, processing status, and dashboard data.
   useEffect(() => {
-    fetch("/api/health")
+    fetch(`${API_BASE}/api/health`)
       .then((r) => r.json())
       .then(setHealth)
       .catch((err) => setApiError(`Backend unreachable: ${err.message}`));
@@ -119,7 +120,7 @@ export default function App() {
     setUploadMsg("");
     setRetrying(true);
     try {
-      const res = await fetch("/api/retry-processing", { method: "POST" });
+      const res = await fetch(`${API_BASE}/api/retry-processing`, { method: "POST" });
       const json = await res.json();
       if (!res.ok) {
         throw new Error(json.error || `Retry failed (${res.status})`);
@@ -148,7 +149,7 @@ export default function App() {
 
     setUploading(true);
     try {
-      const res = await fetch("/api/import", {
+      const res = await fetch(`${API_BASE}/api/import`, {
         method: "POST",
         body: formData,
       });
@@ -205,7 +206,11 @@ export default function App() {
         </div>
         <div className="header-actions">
           {statusInfo?.export_ready ? (
-            <a className="btn btn-primary" href="/api/export/labels.csv" download="labels.csv">
+            <a
+              className="btn btn-primary"
+              href={`${API_BASE}/api/export/labels.csv`}
+              download="labels.csv"
+            >
               Download labels.csv
             </a>
           ) : (
